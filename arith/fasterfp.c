@@ -410,7 +410,7 @@ static void fp_from_hash(element_ptr a, int len, void *data)
     mpz_t z;
 
     mpz_init(z);
-    mpz_import(z, len, 1, 1, 0, 0, data);
+    mpz_import(z, len, -1, 1, -1, 0, data);
     fp_set_mpz(a, z);
     mpz_clear(z);
 }
@@ -476,6 +476,7 @@ static int fp_from_bytes(element_t a, unsigned char *data)
     mpz_set_ui(z, 0);
 
     ptr = data;
+    //TODO: could be improved if needed
     n = a->field->fixed_length_in_bytes;
     for (i=0; i<n; i++) {
 	if (*ptr) ad->flag = 2;
@@ -484,7 +485,7 @@ static int fp_from_bytes(element_t a, unsigned char *data)
 	ptr++;
 	mpz_add(z, z, z1);
     }
-    if (ad->flag) fp_set_mpz(a, z);
+    if (ad->flag) from_mpz(a, z);
     mpz_clear(z);
     mpz_clear(z1);
     return n;
