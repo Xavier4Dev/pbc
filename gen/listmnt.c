@@ -32,7 +32,7 @@ int main(int argc, char **argv)
     }
 
     printf("D < %u, bits in q, bits in r\n", 1000000000);
-    while (D < 1000000000) {
+    while (D < 50) {
 	try();
 	D++;
 	try();
